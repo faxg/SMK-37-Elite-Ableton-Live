@@ -1,0 +1,10 @@
+# Changelog
+
+## v0.1 (2026-12-05)
+- First version, written from the concept (docs/CONCEPT.md); not yet tested on hardware.
+- Follows the selected track; no navigation. Keys, pad bank A, wheels and pedal are never touched.
+- K1–K16: the track's instrument (rack Macros 1–16, plug-in Configured 1–16, Live best-of bank + bank 2), independent of the blue hand.
+- F1–F4: envelope by name (inside racks too); Drum Rack: selected pad Volume / Tune / Decay / Tone.
+- F5–F8: first Audio Effect Rack's Macros 1–4, else Dry/Wet of the first 4 effects, else Sends A–D.
+- ◀ ▶: Macro Variations. Pad bank B: Capture MIDI, Session Record, Undo, Redo, Quantize, Randomize, Store variation, Metronome, Variations 1–8.
+- Value-scaling catch-up for absolute controls, relative knob modes, automation gestures, status-bar feedback, DEBUG_MIDI probe mode.
