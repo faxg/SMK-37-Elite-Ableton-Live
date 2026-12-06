@@ -1,4 +1,4 @@
-# SMK37 Instrument  v0.2  (Live 12.4)
+# SMK37 Instrument  v0.2.1(Live 12.4)
 # Control-surface script for the M-VAVE SMK-37 Elite as a *track instrument*.
 #
 # The keyboard never navigates Live. Everything follows the SELECTED track
@@ -42,8 +42,9 @@ except Exception:                      # Live without _Generic: fall back to raw
     parameter_banks = None
     best_of_parameter_bank = None
 
-VERSION = 'v0.2'
-DEBUG_MIDI = False          # probe: log every CC (except mod/sustain) and every pad-channel note
+VERSION = 'v0.2.1'
+DEBUG_MIDI = False          # probe: 1 = log every CC (except mod/sustain) and pad-channel note
+                            #        2 = log EVERYTHING (all notes, CCs, pitch bend; the SMK goes silent)
 AUTO_ARM = False            # SMC_Mixer_Ring already auto-arms; turn on if you use the SMK alone
 SHOW_VALUES = True          # status bar shows "K3 Cutoff: 1.20 kHz" while you turn
 
@@ -120,13 +121,16 @@ class SMK37Instrument(ControlSurface):
         ControlSurface.build_midi_map(self, midi_map_handle)
         script = self._c_instance.handle()
         if DEBUG_MIDI:                                  # probe: see every CC
+            full = DEBUG_MIDI == 2
             for ch in range(16):
                 for cc in range(128):
-                    if cc not in PASS_THROUGH_CCS:
+                    if full or cc not in PASS_THROUGH_CCS:
                         Live.MidiMap.forward_midi_cc(script, midi_map_handle, ch, cc)
-                for note in range(128):                 # pads only (keys are on ch 1)
-                    if ch == PAD_CH:
+                for note in range(128):                 # 1: pads only (keys are on ch 1)
+                    if full or ch == PAD_CH:
                         Live.MidiMap.forward_midi_note(script, midi_map_handle, ch, note)
+                if full:
+                    Live.MidiMap.forward_midi_pitchbend(script, midi_map_handle, ch)
         else:
             for cc in KNOB_CCS + FADER_CCS + [LEFT_CC, RIGHT_CC]:
                 Live.MidiMap.forward_midi_cc(script, midi_map_handle, CTRL_CH, cc)
@@ -152,7 +156,7 @@ class SMK37Instrument(ControlSurface):
                 if status == NOTE_ON and value > 0:
                     self._safe(self._on_action_pad, PAD_INDEX[number])
                 return
-            if DEBUG_MIDI and (status == CC or channel == PAD_CH):
+            if DEBUG_MIDI == 2 or (DEBUG_MIDI and (status == CC or channel == PAD_CH)):
                 return                                  # probe: logged above
         ControlSurface.receive_midi(self, midi_bytes)
 

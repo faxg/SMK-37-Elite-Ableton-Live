@@ -19,7 +19,7 @@ Opinionated tweaking workflow for the SMK-37 Elite in Live 12.4 Suite. Worked th
 ## Phases
 | Phase | Goal | Output | Status |
 |---|---|---|---|
-| 0 Baseline | What works out of the box: factory messages (probe log), pad notes and octave behaviour, how Live sees the SMK | `docs/FACTORY.md` | **next**: probe run by the user |
+| 0 Baseline | What works out of the box: factory messages (probe log), pad notes and octave behaviour, how Live sees the SMK | `docs/FACTORY.md` | probe 1 done (knobs, faders, ◀ ▶); **probe 2 next** (pads, bank B, F5) |
 | 1 Control model | Settle D1–D3 in detail (knob pages for big VSTs, fader fallbacks, ◀ ▶, pad bank B, feedback) | updated `CONCEPT.md` + layout card | after 0 |
 | 2 Script v0.3 | Built on the factory messages and the control model; tests first, then one topic per Live round | script, tests, CHANGELOG | after 1 |
 | 3 Default Set | Only what pays off: Pigments default preset (Macro 1–4 + Configured order), macro naming for own racks, maybe an FX rack | notes in `CONCEPT.md` | after 2 |

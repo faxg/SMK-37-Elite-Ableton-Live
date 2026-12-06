@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.2.1 (2026-12-06)
+- `DEBUG_MIDI = 2`: full probe (all notes, all CCs incl. mod/sustain, pitch bend, all channels).
+- docs/FACTORY.md: factory messages from probe 1 (knobs CC 30–37 relative, faders CC 68–71, ◀ ▶ CC 56/57; bank B oddities).
+
 ## v0.2 (2026-12-06)
 - F1–F4 = Macros 1–4: Pigments' Macro 1–4 (also inside a rack) or a rack's mapped Macros 1–4; falls back to the Drum Rack pad / envelope.
 - Plug-in knobs skip Macro 1–4, so K1 is the first other Configured parameter.
