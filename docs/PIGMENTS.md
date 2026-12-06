@@ -18,7 +18,13 @@ Pigments can be controlled in two independent ways. Both reach the same Macro 1�
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Pigments param id | 0 | 3 | 4 | 1 | 2 | 166 | 8 | 5 | 165 | 6 | 183 | 184 | 7 | 13–16 | 179 | 283 | 205 |
 
-  Param ids aren't documented. Probably: 0 = volume (CC 7), 1–4 = Macro 1–4 (CC 16–19), 5–8 = amp envelope (CC 72/73/75/79 are the standard release/attack/decay/sustain CCs), 165/166 = filter cutoff/resonance (CC 74/71). To check in Pigments' MIDI panel.
+  Param ids, confirmed in Pigments' MIDI panel (screenshot, 6 Dec 2026):
+
+| Param id | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 13–16 | 165 | 166 | 179 | 183 | 184 | 283 | 2299 | 2300 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pigments | Master Volume | Macro 1 | Macro 2 | Macro 3 | Macro 4 | Env Amp Attack | Env Amp Decay | Env Amp Sustain | Env Amp Release | Env 2 A/D/S/R | F1 Cutoff | F1 Resonance | F1 FM Amount | F2 Cutoff | F2 Resonance | FX A2 Dry/Wet | previous preset | next preset |
+
+  Pigments' **Fader Mode = Scale** (MIDI panel) gives absolute faders a catch-up instead of jumps. Keep it.
 - **What the SMK does in Pigments today, without the script:** of all its factory CCs only **F4 (CC 71)** is in that map (param 166, probably resonance). F5 (CC 64) acts as sustain. Everything else (CC 30–38, 48–53, 65–70) is ignored. That's why the knobs and faders felt unmapped.
 - Once the script takes the SMK's knob and fader CCs, Pigments no longer receives them, so "Generic" stops interfering. Mod strip (CC 1), pitch bend and the keys still reach Pigments.
 
@@ -30,7 +36,7 @@ File: [`pigments/SMK-37 Elite v1.pgtmidi`](../pigments/SMK-37%20Elite%20v1.pgtmi
 |---|---|---|---|
 | ◀ | 56 | param 2299 = previous preset | from the user's mapping |
 | ▶ | 57 | param 2300 = next preset | from the user's mapping |
-| F1–F4 | 68–71 | param 1–4 = **Macro 1–4 (assumed)** | to check: in Pigments' MIDI panel, the CC 68 row must say "Macro 1" |
+| F1–F4 | 68–71 | param 1–4 = **Macro 1–4** | ids confirmed (screenshot) |
 | everything else | 7, 16–19, 72–93 | as "Generic" | the SMK doesn't send these; kept for other controllers |
 
 Removed from Generic: CC 71 → 166 (it would clash with F4). Not mapped on purpose: the knobs (they send relative steps 1 / 69, which Pigments would read as jumps) and fader bank B (CC 64–67, pedal CCs; to be changed in MIDI Suite).
