@@ -1,4 +1,12 @@
-# Phase 1: control model (proposal, 6 Dec 2026)
+# Phase 1: control model (proposal 6 Dec 2026, decisions 7 Dec 2026)
+
+## Decisions so far (7 Dec)
+- **Q1:** simple. K1–K8 = page 1 of the selected device, even when that duplicates the faders (same as the SMC's Device mode). Can be revisited.
+- **Q2: nothing.** If the Sound has no macros, the faders pass straight through to the track.
+- **Q3/Q4: action pads** on pad bank B (proposal below), expected to change later. Works with the **factory** bank B notes (ch 10 notes 40–43 and their extra message, ch 2 notes 111–122), so M4 isn't needed: the script takes exactly those notes.
+- **M2 and M3 accepted** → [`presets/SMK-37 Elite Live v1.smk37`](../presets/SMK-37%20Elite%20Live%20v1.smk37), built by `tools/smk37_preset.py --build-live`.
+- **M1 open:** the user would like F1–F4 = Macro 1–4 and the other fader bank = Macro 1–4 again or the amp envelope, and is worried about clashing with defaults. The clash is the factory bank itself: CC 64–67 are pedal messages (64 = sustain, which every synth obeys, Pigments included, whatever its MIDI setup says). See the open question at the end.
+- **M4 not needed** (see Q4).
 
 Builds on D1–D6 in [PLAN.md](PLAN.md) and the factory map in [FACTORY.md](FACTORY.md). Items marked **Q** are open questions for the user; the rest is proposed as the default.
 
@@ -67,3 +75,10 @@ Unchanged: keys, strips, K1–K8, F1–F4, ◀ ▶. Claude can write the edited 
   - Row 1, the device: focus ◀ ▶ (previous / next device on this track), knob page ◀ ▶ (for big plug-ins), device on/off, Macro Variation ◀ ▶, randomize macros.
   - Row 2, capture: Capture MIDI, Undo, Redo, Quantize 1/16, Session Record, Metronome, Tap tempo, (free).
   - Alternative: Drum Rack pads 17–32 (notes 52–67) for bigger kits.
+
+## Open after 7 Dec: the second fader bank (M1)
+
+| Option | Fader bank with CC 68–71 (factory) | Other fader bank | MIDI Suite |
+|---|---|---|---|
+| A (recommended) | Macro 1–4 | **Amp envelope A D S R**, after moving it to CC 72–75 | M1 |
+| B | Macro 1–4 | unused (CC 64 would hold notes; 65–67 can confuse some synths) | none |

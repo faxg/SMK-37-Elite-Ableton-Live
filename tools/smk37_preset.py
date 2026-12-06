@@ -1,6 +1,8 @@
-"""Read an M-VAVE MIDI Suite export (.smk37) of the SMK-37 Elite and print its control map.
+"""Read (and edit) an M-VAVE MIDI Suite export (.smk37) of the SMK-37 Elite.
 
-Usage:  python tools/smk37_preset.py docs/presets/factory-preset1.smk37
+Usage:
+  python tools/smk37_preset.py FILE                 print the control map
+  python tools/smk37_preset.py --build-live IN OUT  write the "Live" preset: IN (factory export) + changes M2, M3
 
 The file format is undocumented. The offsets below were worked out from the factory
 Preset 1 export (18 915 bytes) and checked against what Live received in the probes
@@ -60,6 +62,38 @@ def read(path):
     return out
 
 
+# ---- editing -----------------------------------------------------------------
+# Only fields whose meaning is confirmed are written. Everything else (colours,
+# LED messages, unknown bytes) is copied unchanged from the input file.
+
+M3_PADS_A = [40, 41, 42, 43, 48, 49, 50, 51,    # pads A1-A8  (the keyboard's own
+             36, 37, 38, 39, 44, 45, 46, 47]    # pads A9-A16  second pad table)
+
+
+def set_knob(d, file_index, ch, cc, relative=True):
+    off = KNOBS[0] + file_index * KNOBS[1]
+    d[off:off + 6] = bytes([3, 2, ch - 1, cc, 1, 0x45] if relative else [0, 2, ch - 1, cc, 0, 0x7F])
+
+
+def set_pad_note(d, file_index, ch, note):
+    off = PADS[0] + file_index * PADS[1]
+    d[off + 1] = ch - 1
+    d[off + 2] = note
+
+
+def build_live(src, dst):
+    d = bytearray(open(src, 'rb').read())
+    # M2: K9-K16 (file knobs 1-8) -> CC 38-45, ch 1, relative like K1-K8
+    for i in range(8):
+        set_knob(d, i, 1, 38 + i)
+    # M3: pads A1-A16 (file pads 17-32) -> Drum Rack order, ch 2
+    for i, note in enumerate(M3_PADS_A):
+        set_pad_note(d, 16 + i, 2, note)
+    open(dst, 'wb').write(bytes(d))
+    changed = sum(1 for a, b in zip(open(src, 'rb').read(), d) if a != b)
+    print('wrote %s (%d bytes, %d bytes changed)' % (dst, len(d), changed))
+
+
 def main(path):
     p = read(path)
     print('# %s (%d bytes)\n' % (path, p['size']))
@@ -80,4 +114,8 @@ def main(path):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    if sys.argv[1] == '--build-live':
+        build_live(sys.argv[2], sys.argv[3])
+        main(sys.argv[3])
+    else:
+        main(sys.argv[1])
