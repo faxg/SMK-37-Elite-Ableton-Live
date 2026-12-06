@@ -70,6 +70,9 @@ At the top of `SMK37_Instrument/SMK37Instrument.py`:
 | `PICKUP_WINDOW` | `0.03` | How close an absolute control must be to count as caught |
 | `DEBUG_MIDI` | `False` | Log all incoming messages to `Log.txt` |
 
+## Development
+`python tests/test_smk37_instrument.py` runs the unit tests against a small fake Live API (no Live needed). Then copy `SMK37_Instrument` to the Remote Scripts folder and restart Live.
+
 ## Troubleshooting
 - **Keys don't play:** the track isn't armed, or SMK In has *Track* off.
 - **Knobs do nothing:** CCs/channel don't match the script (run the probe), or Remote is off on the SMK input.
