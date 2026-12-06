@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rootnode>
+	<midiconfig name="SMK-37 Elite Mapping" factory="0">
+		<assignment controller="7" paramid="0" channel="0"/>
+		<assignment controller="16" paramid="3" channel="0"/>
+		<assignment controller="17" paramid="4" channel="0"/>
+		<assignment controller="18" paramid="1" channel="0"/>
+		<assignment controller="19" paramid="2" channel="0"/>
+		<assignment controller="56" paramid="2299" channel="0"/>
+		<assignment controller="57" paramid="2300" channel="0"/>
+		<assignment controller="71" paramid="166" channel="0"/>
+		<assignment controller="72" paramid="8" channel="0"/>
+		<assignment controller="73" paramid="5" channel="0"/>
+		<assignment controller="74" paramid="165" channel="0"/>
+		<assignment controller="75" paramid="6" channel="0"/>
+		<assignment controller="76" paramid="183" channel="0"/>
+		<assignment controller="77" paramid="184" channel="0"/>
+		<assignment controller="79" paramid="7" channel="0"/>
+		<assignment controller="80" paramid="13" channel="0"/>
+		<assignment controller="81" paramid="14" channel="0"/>
+		<assignment controller="82" paramid="15" channel="0"/>
+		<assignment controller="83" paramid="16" channel="0"/>
+		<assignment controller="85" paramid="179" channel="0"/>
+		<assignment controller="91" paramid="283" channel="0"/>
+		<assignment controller="93" paramid="205" channel="0"/>
+	</midiconfig>
+</rootnode>
+

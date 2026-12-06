@@ -21,3 +21,20 @@ Pigments can be controlled in two independent ways. Both reach the same Macro 1�
   Param ids aren't documented. Probably: 0 = volume (CC 7), 1–4 = Macro 1–4 (CC 16–19), 5–8 = amp envelope (CC 72/73/75/79 are the standard release/attack/decay/sustain CCs), 165/166 = filter cutoff/resonance (CC 74/71). To check in Pigments' MIDI panel.
 - **What the SMK does in Pigments today, without the script:** of all its factory CCs only **F4 (CC 71)** is in that map (param 166, probably resonance). F5 (CC 64) acts as sustain. Everything else (CC 30–38, 48–53, 65–70) is ignored. That's why the knobs and faders felt unmapped.
 - Once the script takes the SMK's knob and fader CCs, Pigments no longer receives them, so "Generic" stops interfering. Mod strip (CC 1), pitch bend and the keys still reach Pigments.
+
+## Pigments MIDI setup "SMK-37 Elite v1" (6 Dec 2026)
+
+File: [`pigments/SMK-37 Elite v1.pgtmidi`](../pigments/SMK-37%20Elite%20v1.pgtmidi). Import it in Pigments' MIDI settings and select it. Built from the user's own "SMK-37 Elite Mapping" ([`presets/`](presets/)), which found the preset ids.
+
+| SMK control | CC (ch 1) | Pigments | Status |
+|---|---|---|---|
+| ◀ | 56 | param 2299 = previous preset | from the user's mapping |
+| ▶ | 57 | param 2300 = next preset | from the user's mapping |
+| F1–F4 | 68–71 | param 1–4 = **Macro 1–4 (assumed)** | to check: in Pigments' MIDI panel, the CC 68 row must say "Macro 1" |
+| everything else | 7, 16–19, 72–93 | as "Generic" | the SMK doesn't send these; kept for other controllers |
+
+Removed from Generic: CC 71 → 166 (it would clash with F4). Not mapped on purpose: the knobs (they send relative steps 1 / 69, which Pigments would read as jumps) and fader bank B (CC 64–67, pedal CCs; to be changed in MIDI Suite).
+
+**Rule for the script:** it must never take CC 56 / 57 (preset browsing lives in the plug-in). When the script runs, it takes CC 68–71 for the rack macros, so Pigments' own F1–F4 mapping only acts without the script. Both paths end at the same Macro 1–4.
+
+**Outside Pigments:** the user builds a Pigments rack template with rack Macros 1–4 → Pigments Macro 1–4 (and more macros for the knobs). The script and the SMC's Device mode see the rack macros.
