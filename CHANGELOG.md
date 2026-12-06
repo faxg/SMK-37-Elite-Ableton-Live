@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2 (2026-12-06)
+- F1–F4 = Macros 1–4: Pigments' Macro 1–4 (also inside a rack) or a rack's mapped Macros 1–4; falls back to the Drum Rack pad / envelope.
+- Plug-in knobs skip Macro 1–4, so K1 is the first other Configured parameter.
+- DEBUG_MIDI probe also logs pad notes (to check the Drum Rack order) and leaves the mod strip and pedal alone.
+
 ## v0.1 (2026-12-05)
 - First version, written from the concept (docs/CONCEPT.md); not yet tested on hardware.
 - Follows the selected track; no navigation. Keys, pad bank A, wheels and pedal are never touched.

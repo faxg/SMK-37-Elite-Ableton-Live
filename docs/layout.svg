@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" width="1600" height="1060" font-family="DejaVu Sans, Arial, sans-serif">
 <rect width="1600" height="1060" fill="#fff"/>
-<text x="40" y="42" font-size="26" font-weight="bold" fill="#212529" text-anchor="start">SMK-37 Elite → Ableton Live 12.4 · "SMK37_Instrument" v0.1 layout</text>
+<text x="40" y="42" font-size="26" font-weight="bold" fill="#212529" text-anchor="start">SMK-37 Elite → Ableton Live 12.4 · "SMK37_Instrument" v0.2 layout</text>
 <text x="40" y="68" font-size="14" font-weight="normal" fill="#495057" text-anchor="start">A track instrument: no navigation. Everything follows the selected (auto-armed) track. Keys, pad bank A, wheels and pedal go straight to the track.</text>
 <rect x="30" y="88" width="1540" height="560" rx="18" fill="#f1f3f5" stroke="#868e96" stroke-width="2"/>
 <rect x="70" y="120" width="34" height="150" rx="10" fill="#dee2e6" stroke="#495057" stroke-width="2"/>
@@ -158,22 +158,22 @@
 <text x="1250" y="300" font-size="13" font-weight="bold" fill="#e8590c" text-anchor="start">FADERS</text>
 <rect x="1276" y="315" width="8" height="150" rx="4" fill="#adb5bd" stroke="#adb5bd" stroke-width="0"/>
 <rect x="1262" y="370" width="36" height="20" rx="4" fill="#495057" stroke="#495057" stroke-width="0"/>
-<text x="1280" y="485" font-size="11" font-weight="bold" fill="#e8590c" text-anchor="middle">F1 Attack</text>
+<text x="1280" y="485" font-size="11" font-weight="bold" fill="#e8590c" text-anchor="middle">F1 Macro 1</text>
 <text x="1280" y="503" font-size="11" font-weight="bold" fill="#d9480f" text-anchor="middle">F5 FX 1</text>
 <rect x="1351" y="315" width="8" height="150" rx="4" fill="#adb5bd" stroke="#adb5bd" stroke-width="0"/>
 <rect x="1337" y="370" width="36" height="20" rx="4" fill="#495057" stroke="#495057" stroke-width="0"/>
-<text x="1355" y="485" font-size="11" font-weight="bold" fill="#e8590c" text-anchor="middle">F2 Decay</text>
+<text x="1355" y="485" font-size="11" font-weight="bold" fill="#e8590c" text-anchor="middle">F2 Macro 2</text>
 <text x="1355" y="503" font-size="11" font-weight="bold" fill="#d9480f" text-anchor="middle">F6 FX 2</text>
 <rect x="1426" y="315" width="8" height="150" rx="4" fill="#adb5bd" stroke="#adb5bd" stroke-width="0"/>
 <rect x="1412" y="370" width="36" height="20" rx="4" fill="#495057" stroke="#495057" stroke-width="0"/>
-<text x="1430" y="485" font-size="11" font-weight="bold" fill="#e8590c" text-anchor="middle">F3 Sustain</text>
+<text x="1430" y="485" font-size="11" font-weight="bold" fill="#e8590c" text-anchor="middle">F3 Macro 3</text>
 <text x="1430" y="503" font-size="11" font-weight="bold" fill="#d9480f" text-anchor="middle">F7 FX 3</text>
 <rect x="1501" y="315" width="8" height="150" rx="4" fill="#adb5bd" stroke="#adb5bd" stroke-width="0"/>
 <rect x="1487" y="370" width="36" height="20" rx="4" fill="#495057" stroke="#495057" stroke-width="0"/>
-<text x="1505" y="485" font-size="11" font-weight="bold" fill="#e8590c" text-anchor="middle">F4 Release</text>
+<text x="1505" y="485" font-size="11" font-weight="bold" fill="#e8590c" text-anchor="middle">F4 Macro 4</text>
 <text x="1505" y="503" font-size="11" font-weight="bold" fill="#d9480f" text-anchor="middle">F8 FX 4</text>
-<text x="1250" y="540" font-size="10.5" font-weight="normal" fill="#e8590c" text-anchor="start">Drum Rack: F1-4 = selected pad Vol Tune Decay Tone</text>
-<text x="1250" y="556" font-size="10.5" font-weight="normal" fill="#868e96" text-anchor="start">F1-4: synth envelope (found by name)</text>
+<text x="1250" y="540" font-size="10.5" font-weight="normal" fill="#e8590c" text-anchor="start">F1-4: Pigments / rack Macros 1-4</text>
+<text x="1250" y="556" font-size="10.5" font-weight="normal" fill="#868e96" text-anchor="start">no macros: drum pad Vol Tune Decay Tone / ADSR</text>
 <text x="1250" y="572" font-size="10.5" font-weight="normal" fill="#868e96" text-anchor="start">F5-8: SMK FX rack macros 1-4 › else</text>
 <text x="1250" y="588" font-size="10.5" font-weight="normal" fill="#868e96" text-anchor="start">Dry/Wet of 4 effects › else Sends A-D</text>
 <rect x="70.0" y="470" width="49.1" height="150" fill="#fff" stroke="#495057" stroke-width="1.5"/>
@@ -223,22 +223,22 @@
 <line x1="40" y1="732" x2="1560" y2="732" stroke="#ced4da" stroke-width="1"/>
 <text x="40" y="751" font-size="13" font-weight="bold" fill="#212529" text-anchor="start">Instrument Rack (synth)</text>
 <text x="330" y="751" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">Macros 1-16</text>
-<text x="600" y="751" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">ADSR of the synth inside</text>
+<text x="600" y="751" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">Macros 1-4 (if mapped)</text>
 <text x="900" y="751" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">SMK FX rack / Dry/Wet / Sends</text>
 <text x="1180" y="751" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">notes</text>
-<text x="40" y="778" font-size="13" font-weight="bold" fill="#212529" text-anchor="start">Pigments (plug-in)</text>
-<text x="330" y="778" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">Configured 1-16</text>
-<text x="600" y="778" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">Configured Env 1 ADSR</text>
+<text x="40" y="778" font-size="13" font-weight="bold" fill="#212529" text-anchor="start">Pigments (also in a rack)</text>
+<text x="330" y="778" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">Configured, minus Macro 1-4</text>
+<text x="600" y="778" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">Pigments Macro 1-4</text>
 <text x="900" y="778" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">same</text>
 <text x="1180" y="778" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">notes</text>
 <text x="40" y="805" font-size="13" font-weight="bold" fill="#212529" text-anchor="start">Drum Rack (or rack around it)</text>
 <text x="330" y="805" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">rack Macros 1-16</text>
-<text x="600" y="805" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">selected pad: Vol Tune Decay Tone</text>
+<text x="600" y="805" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">Macros 1-4 › selected pad</text>
 <text x="900" y="805" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">same</text>
 <text x="1180" y="805" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">drum pads 1-16</text>
 <text x="40" y="832" font-size="13" font-weight="bold" fill="#212529" text-anchor="start">Simpler / Sampler</text>
 <text x="330" y="832" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">Live's best-of bank + bank 2</text>
-<text x="600" y="832" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">Ve Attack Decay Sustain Release</text>
+<text x="600" y="832" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">Attack Decay Sustain Release</text>
 <text x="900" y="832" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">same</text>
 <text x="1180" y="832" font-size="13" font-weight="normal" fill="#212529" text-anchor="start">Slice mode: slices 1-16</text>
 <text x="40" y="859" font-size="13" font-weight="bold" fill="#212529" text-anchor="start">Meld, Drift, Wavetable, Operator …</text>

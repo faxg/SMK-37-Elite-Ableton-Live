@@ -44,9 +44,9 @@ The bank buttons switch the hardware between two sets of CC numbers. That maps n
 
 | Control | Function on the selected track |
 |---|---|
-| **K1–K8** (knob bank A) | **Sound page 1:** rack Macros 1–8 · plug-in Configured 1–8 · Live device: best-of bank |
+| **K1–K8** (knob bank A) | **Sound page 1:** rack Macros 1–8 · plug-in Configured 1–8, skipping Macro 1–4 (they are on the faders) · Live device: best-of bank |
 | **K9–K16** (knob bank B) | **Sound page 2:** Macros 9–16 · Configured 9–16 · Live device: bank 2 |
-| **F1–F4** (fader bank A) | **Envelope:** Attack, Decay, Sustain, Release of the synth (found by name, also inside racks). **Drum Rack:** the selected pad's Volume, Tune, Decay, Tone |
+| **F1–F4** (fader bank A) | **Macros 1–4:** Pigments' Macro 1–4 (also inside a rack) or a rack's Macros 1–4 when they are mapped. Without macros: the selected Drum Rack pad's Volume, Tune, Decay, Tone, or the synth's Attack, Decay, Sustain, Release |
 | **F5–F8** (fader bank B) | **FX:** Macros 1–4 of the first Audio Effect Rack after the instrument (the "SMK FX" rack); otherwise Dry/Wet of the first four effects; otherwise Sends A–D |
 | **◀ ▶** | Previous / next **Macro Variation** of the instrument rack (sound snapshots) |
 | **Pads, bank A** | notes 36–51 → Drum Rack pads 1–16, Simpler slices 1–16, or plain notes |
@@ -69,7 +69,7 @@ The script is generic: it maps *positions*. The meaning comes from a few convent
 
 Rules of thumb: page 1 = what you ride while playing, page 2 = what you set once. Fewer than 16 macros is fine; empty positions just do nothing. Unused rack macros stay hidden (Live's macro count), the script skips hidden ones.
 
-**Pigments:** configure the same 16 parameters in this order, then **also** configure ENV 1 Attack, Decay, Sustain, Release (F1–F4 find them by name). Save it as the default Pigments preset so every new instance starts mapped.
+**Pigments:** configure Macro 1–4 (they go to F1–F4, Pigments' four big performance macros), then up to 16 more parameters in this order for the knobs. Save it as the default Pigments preset so every new instance starts mapped.
 
 **Native Live instruments without a rack** (Meld, Drift, Wavetable, Operator, Simpler, Sampler): nothing to do. The knobs use Live's own curated best-of bank (the one Push shows first) and bank 2; F1–F4 find the amp envelope by name.
 
@@ -121,6 +121,8 @@ Store a few variations per rack (pad 7, or Live's variation panel): clean, wide,
 5. To keep knob moves too: Automation Arm + Rec on the SMC, then play and ride.
 
 ## 8. Rollout
+
+*Update after the first hardware test (v0.2): the factory behaviour is often fine already. So the plan is to keep the factory messages wherever they work and only change what doesn't (pad notes for Drum Racks, knob/fader assignments). F1–F4 now go to Pigments Macros 1–4.*
 
 1. **Probe** (lesson from the SMC script): install, set `DEBUG_MIDI = True`, touch every knob (both banks), fader (both banks), ◀ ▶ and pad bank B, quit Live, read `SMK37:` lines in Log.txt. This tells us the factory messages.
 2. **MIDI Suite preset** ([MIDI_SUITE.md](MIDI_SUITE.md)): put all knobs/faders/◀ ▶ on channel 16 with the CCs the script expects (or change the numbers at the top of the script to match what MIDI Suite allows).

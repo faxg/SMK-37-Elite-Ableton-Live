@@ -1,4 +1,4 @@
-# SMK37 Instrument  v0.1  (Live 12.4)
+# SMK37 Instrument  v0.2  (Live 12.4)
 # Control-surface script for the M-VAVE SMK-37 Elite as a *track instrument*.
 #
 # The keyboard never navigates Live. Everything follows the SELECTED track
@@ -12,12 +12,15 @@
 #
 # LAYOUT (see docs/CONCEPT.md and docs/layout.png)
 #   K1-K8   (knob bank A)   SOUND page 1  - the track's instrument:
-#                           racks = Macros 1-8 · plug-ins = Configured 1-8 ·
+#                           racks = Macros 1-8 · plug-ins = Configured 1-8
+#                           (without the Macro 1-4 already on the faders) ·
 #                           Live devices = Live's best-of bank
 #   K9-K16  (knob bank B)   SOUND page 2  - Macros 9-16 / Configured 9-16 / bank 2
-#   F1-F4   (fader bank A)  ENVELOPE      - Attack Decay Sustain Release of the
-#                           instrument (found by name, also inside racks).
-#                           Drum Rack: the selected pad: Volume Tune Decay Tone
+#   F1-F4   (fader bank A)  MACROS 1-4    - Pigments (any plug-in): its Macro 1-4
+#                           parameters (must be Configured) · racks: Macros 1-4
+#                           when they are mapped. Fallback: Drum Rack = the
+#                           selected pad's Volume Tune Decay Tone; synths =
+#                           Attack Decay Sustain Release (found by name)
 #   F5-F8   (fader bank B)  FX            - first Audio Effect Rack after the
 #                           instrument: Macros 1-4 · else Dry/Wet of the first
 #                           4 effects · else Sends A-D
@@ -29,6 +32,7 @@
 # The MIDI numbers below must match the MIDI Suite preset in docs/MIDI_SUITE.md.
 # First run: set DEBUG_MIDI = True, touch every control, quit Live, read Log.txt.
 
+import re
 import Live
 from _Framework.ControlSurface import ControlSurface
 
@@ -38,8 +42,8 @@ except Exception:                      # Live without _Generic: fall back to raw
     parameter_banks = None
     best_of_parameter_bank = None
 
-VERSION = 'v0.1'
-DEBUG_MIDI = False          # log every message the script sees (and ALL CCs on all channels)
+VERSION = 'v0.2'
+DEBUG_MIDI = False          # probe: log every CC (except mod/sustain) and every pad-channel note
 AUTO_ARM = False            # SMC_Mixer_Ring already auto-arms; turn on if you use the SMK alone
 SHOW_VALUES = True          # status bar shows "K3 Cutoff: 1.20 kHz" while you turn
 
@@ -70,6 +74,9 @@ PAD_ACTIONS = ['capture', 'session_rec', 'undo', 'redo',
 ENV_WORDS = ('attack', 'decay', 'sustain', 'release')
 ENV_PREFER = ('amp', 've ', 'aeg', 'vol', 'env 1', 'ae ', 'env1')
 PLUGIN_CLASSES = ('PluginDevice', 'AuPluginDevice')
+PLUGIN_MACRO = re.compile(r'^\s*(?:macro|mcr|m)\s*([1-4])\s*$', re.I)
+DEFAULT_MACRO = re.compile(r'^Macro \d+$')
+PASS_THROUGH_CCS = (1, 64)       # mod strip, sustain: never taken, not even in DEBUG
 
 
 def _norm(param):
@@ -115,7 +122,11 @@ class SMK37Instrument(ControlSurface):
         if DEBUG_MIDI:                                  # probe: see every CC
             for ch in range(16):
                 for cc in range(128):
-                    Live.MidiMap.forward_midi_cc(script, midi_map_handle, ch, cc)
+                    if cc not in PASS_THROUGH_CCS:
+                        Live.MidiMap.forward_midi_cc(script, midi_map_handle, ch, cc)
+                for note in range(128):                 # pads only (keys are on ch 1)
+                    if ch == PAD_CH:
+                        Live.MidiMap.forward_midi_note(script, midi_map_handle, ch, note)
         else:
             for cc in KNOB_CCS + FADER_CCS + [LEFT_CC, RIGHT_CC]:
                 Live.MidiMap.forward_midi_cc(script, midi_map_handle, CTRL_CH, cc)
@@ -141,8 +152,8 @@ class SMK37Instrument(ControlSurface):
                 if status == NOTE_ON and value > 0:
                     self._safe(self._on_action_pad, PAD_INDEX[number])
                 return
-            if status == CC:                            # only reached in DEBUG_MIDI
-                return
+            if DEBUG_MIDI and (status == CC or channel == PAD_CH):
+                return                                  # probe: logged above
         ControlSurface.receive_midi(self, midi_bytes)
 
     def handle_nonsysex(self, midi_bytes):
@@ -372,7 +383,7 @@ class SMK37Instrument(ControlSurface):
         if rack is not None:
             self._listen(rack, 'visible_macro_count', self._request_rebind)
         self._knob_params = self._knob_targets(sound)
-        self._fader_params = self._envelope_targets(sound) + self._fx_targets(track, sound)
+        self._fader_params = self._fader_targets(sound) + self._fx_targets(track, sound)
         self._announce()
 
     def _find_sound_device(self, track):
@@ -421,7 +432,8 @@ class SMK37Instrument(ControlSurface):
             macros = params[1:17]
             targets = [p if i < visible else None for i, p in enumerate(macros)]
         elif device.class_name in PLUGIN_CLASSES or parameter_banks is None:
-            targets = params[1:17]                       # plug-in: Configured order
+            macros = self._plugin_macros(device)         # plug-in: Configured order,
+            targets = [p for p in params[1:] if p not in macros][:16]   # minus faders
         else:
             targets = self._native_banks(device)
         targets = list(targets)[:count]
@@ -454,6 +466,32 @@ class SMK37Instrument(ControlSurface):
             if hits:
                 return hits[0]
         return None
+
+    def _plugin_macros(self, device):
+        if device is None or device.class_name not in PLUGIN_CLASSES:
+            return []
+        found = {}
+        for p in list(device.parameters)[1:]:
+            match = PLUGIN_MACRO.match(p.name)
+            if match and match.group(1) not in found:
+                found[match.group(1)] = p
+        return [found[k] for k in '1234' if k in found]
+
+    def _fader_targets(self, sound):
+        """F1-F4: the instrument's Macros 1-4, else pad / envelope fallback."""
+        if sound is not None:
+            plugin = self._plugin_macros(sound) or \
+                self._plugin_macros(self._inner_instrument(sound))
+            if sound.can_have_chains:
+                macros = list(sound.parameters)[1:5]
+                if any(not DEFAULT_MACRO.match(p.name) for p in macros):
+                    self._fader_mode = 'Macros 1-4'
+                    return macros
+            if plugin:
+                self._fader_mode = 'Macros 1-4'
+                found = dict((PLUGIN_MACRO.match(p.name).group(1), p) for p in plugin)
+                return [found.get(k) for k in '1234']
+        return self._envelope_targets(sound)
 
     def _envelope_targets(self, sound):
         if self._drum is not None:
