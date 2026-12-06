@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rootnode>
-	<midiconfig name="SMK-37 Elite v1" factory="0">
+	<midiconfig name="SMK-37 Elite v2" factory="0">
 		<assignment controller="7" paramid="0" channel="0"/>
 		<assignment controller="16" paramid="3" channel="0"/>
 		<assignment controller="17" paramid="4" channel="0"/>
@@ -12,10 +12,10 @@
 		<assignment controller="69" paramid="2" channel="0"/>
 		<assignment controller="70" paramid="3" channel="0"/>
 		<assignment controller="71" paramid="4" channel="0"/>
-		<assignment controller="72" paramid="8" channel="0"/>
-		<assignment controller="73" paramid="5" channel="0"/>
-		<assignment controller="74" paramid="165" channel="0"/>
-		<assignment controller="75" paramid="6" channel="0"/>
+		<assignment controller="72" paramid="5" channel="0"/>
+		<assignment controller="73" paramid="6" channel="0"/>
+		<assignment controller="74" paramid="7" channel="0"/>
+		<assignment controller="75" paramid="8" channel="0"/>
 		<assignment controller="76" paramid="183" channel="0"/>
 		<assignment controller="77" paramid="184" channel="0"/>
 		<assignment controller="79" paramid="7" channel="0"/>

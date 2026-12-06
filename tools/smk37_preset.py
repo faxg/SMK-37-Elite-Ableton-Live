@@ -2,7 +2,7 @@
 
 Usage:
   python tools/smk37_preset.py FILE                 print the control map
-  python tools/smk37_preset.py --build-live IN OUT  write the "Live" preset: IN (factory export) + changes M2, M3
+  python tools/smk37_preset.py --build-live IN OUT  write the "Live" preset: IN (factory export) + changes M1, M2, M3
 
 The file format is undocumented. The offsets below were worked out from the factory
 Preset 1 export (18 915 bytes) and checked against what Live received in the probes
@@ -81,6 +81,12 @@ def set_pad_note(d, file_index, ch, note):
     d[off + 2] = note
 
 
+def set_fader(d, file_index, ch, cc):
+    off = FADERS[0] + file_index * FADERS[1]
+    d[off] = ch - 1
+    d[off + 1] = cc
+
+
 def build_live(src, dst):
     d = bytearray(open(src, 'rb').read())
     # M2: K9-K16 (file knobs 1-8) -> CC 38-45, ch 1, relative like K1-K8
@@ -89,6 +95,9 @@ def build_live(src, dst):
     # M3: pads A1-A16 (file pads 17-32) -> Drum Rack order, ch 2
     for i, note in enumerate(M3_PADS_A):
         set_pad_note(d, 16 + i, 2, note)
+    # M1: the fader bank with CC 64-67 (file faders 1-4, pedal CCs) -> CC 72-75, ch 1
+    for i in range(4):
+        set_fader(d, i, 1, 72 + i)
     open(dst, 'wb').write(bytes(d))
     changed = sum(1 for a, b in zip(open(src, 'rb').read(), d) if a != b)
     print('wrote %s (%d bytes, %d bytes changed)' % (dst, len(d), changed))
