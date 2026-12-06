@@ -15,7 +15,7 @@ Designed to sit next to [SMC-Mixer Ring](https://github.com/faxg/SMC-Mixer-Ablet
 
 ![SMK-37 Elite layout in Live](docs/layout.png)
 
-**The why and how:** [docs/CONCEPT.md](docs/CONCEPT.md) (principles, per-instrument behaviour, macro conventions, workflow).
+**The why and how:** [docs/CONCEPT.md](docs/CONCEPT.md) (principles, per-instrument behaviour, macro conventions, workflow). **Where we are:** [docs/PLAN.md](docs/PLAN.md) (decisions and phases).
 
 > **Status: v0.2, not yet tested on hardware.** The SMK-37 Elite's factory MIDI messages aren't documented, so step 1 below is a probe. The goal is to keep the factory settings wherever they already work and only change what doesn't.
 
