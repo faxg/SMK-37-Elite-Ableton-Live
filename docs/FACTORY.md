@@ -1,44 +1,52 @@
 # SMK-37 Elite: factory MIDI messages
 
-What the keyboard sends with its factory settings (Preset 1, never changed in MIDI Suite), as Live receives it on **"SMK-37 Elite Midi"**. Measured with the script's `DEBUG_MIDI` probe in Live 12.4.25b3.
+What the keyboard sends with its factory settings (Preset 1), as Live receives it on **"SMK-37 Elite Midi"**.
 
-- Probe 1 (6 Dec 2026, 20:55): every CC except CC 1 / CC 64, notes on channel 10 only. 2 930 messages.
-- Probe 2 (6 Dec 2026, 21:06): everything (`DEBUG_MIDI = 2`), one control at a time. 1 222 messages.
+**Source of truth:** the MIDI Suite export [`presets/factory-preset1.smk37`](presets/factory-preset1.smk37), decoded with `python tools/smk37_preset.py docs/presets/factory-preset1.smk37`. It agrees with everything the two probes in Live measured (6 Dec 2026, Live 12.4.25b3, `DEBUG_MIDI` 1 and 2).
 
-## Confirmed
+"Bank A" = what is active after power-on. (The export lists bank B first in every section.)
 
-| Control | Message | Kind | Notes |
-|---|---|---|---|
-| Keys | notes, **ch 1** | velocity | OCT − / + shift the keys only, not the pads |
-| Pitch strip | pitch bend, ch 1 | springs back to centre | |
-| Mod strip | **CC 1**, ch 1 | absolute | |
-| K1–K8 (knob bank A) | **CC 30–37, ch 1** | relative, one message per click: **69 = right, 1 = left** | no acceleration |
-| F1–F4 (fader bank A) | **CC 68–71, ch 1** | absolute 0–127 | |
-| ◀ | **CC 56, ch 1** | 127 on press, 0 on release | |
-| ▶ | **CC 57, ch 1** | 127 on press, 0 on release | |
-| Pads, bank A (default) | notes, **ch 2** (not 10 as the manual says) | velocity, note off on release | **GM drum layout**, see below. Same notes after OCT − / + |
-| Pads, bank B | notes, ch 2, **chromatic from 111 up** (111–122 seen) | velocity | far above any Drum Rack's pads |
-| OCT − / +, KNOB BANK, FADER BANK, ARP, NOTE REPEAT, SCALE, CHORD, GLOBE … | nothing | internal | can't be used by the script (like the SMC's Shift) |
+## Map
 
-### Pad bank A: factory notes
+| Control | Channel | Message | Kind | Verdict for Live |
+|---|---|---|---|---|
+| Keys | 1 | notes | velocity | ✅ fine. OCT − / + shift the keys only |
+| Pitch strip / mod strip | 1 | pitch bend / CC 1 | | ✅ fine |
+| **K1–K8** (bank A) | 1 | **CC 30–37** | relative: **69 = right, 1 = left**, one message per click | ✅ ideal for a script (no jumps) |
+| **K9–K14** (bank B) | **6** | **CC 48–53** | **absolute** 0–127 | ⚠️ different channel and behaviour from bank A |
+| **K15** (bank B) | 1 | CC 38 | relative | ✅ |
+| **K16** (bank B) | 1 | **CC 37 = same as K8** | relative | ❌ K8 and K16 can't be told apart |
+| **F1–F4** (bank A) | 1 | **CC 68–71** | absolute | ✅ |
+| **F5** (bank B) | 1 | **CC 64 = sustain** | absolute | ❌ holds notes on any synth; can't be taken without also taking the real pedal |
+| **F6–F8** (bank B) | 1 | **CC 65–67** = portamento, sostenuto, soft pedal | absolute | ❌ some synths react to these |
+| ◀ / ▶ | 1 | **CC 56 / CC 57**, 127 press, 0 release | momentary | ✅. The export also attaches MMC Stop / Play SysEx (`F0 7F 7F 06 01/02 F7`); Live ignores MMC |
+| **Pads A1–A16** (bank A) | **2** | GM drum notes, see below | velocity, note off | ⚠️ scattered on a Drum Rack (see below) |
+| Pads B1–B4 | **10** | notes 40–43, "mode 5" plus an extra message `91 10`…`91 13` | | ❓ purpose unknown (MIDI Suite shows it) |
+| Pads B5–B16 | 2 | notes 111–122 | | ⚠️ far above any Drum Rack |
+| OCT − / +, KNOB BANK, FADER BANK, ARP, NOTE REPEAT, SCALE, CHORD, GLOBE … | | nothing | internal | can't be used by a script (like the SMC's Shift) |
 
-In the order pad 1 … 16 was hit (pad numbering as printed on the keyboard; the physical rows are still to be confirmed):
+### Pad bank A notes (GM layout)
 
-| Pad | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+| Pad | A1 | A2 | A3 | A4 | A5 | A6 | A7 | A8 | A9 | A10 | A11 | A12 | A13 | A14 | A15 | A16 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Note | 40 | 38 | 46 | 44 | 49 | 55 | 51 | 53 | 37 | 36 | 42 | 54 | 48 | 47 | 45 | 43 |
-| GM sound | E-snare | snare | open hat | pedal hat | crash | splash | ride | ride bell | side stick | kick | closed hat | tamb. | hi tom | mid tom | low tom | floor tom |
+| GM | E-snare | snare | open hat | pedal hat | crash | splash | ride | ride bell | side stick | kick | closed hat | tamb. | hi tom | mid tom | low tom | floor tom |
 
-**This explains "pads sometimes off on a Drum Rack":** a Drum Rack shows notes 36–51 as a chromatic 4 × 4 grid. The factory pads send a GM kit layout instead: kick, snare and hats land on the right sounds in GM-style kits, but the pads are scattered over the grid, and pads 6, 8 and 12 (notes 55, 53, 54) fall outside the 16 visible Drum Rack pads.
+**Why pads are "sometimes off" on a Drum Rack:** a Drum Rack shows notes 36–51 as a chromatic 4 × 4 grid. The factory pads follow GM instead: kick, snare and hats hit the right sounds in GM-style kits, but the pads are scattered over the grid, and A6, A8, A12 (notes 55, 53, 54) fall outside the 16 visible pads.
 
-## Still open (probe 3)
+The export also contains a **second 16-note pad table**: 40 41 42 43 48 49 50 51 / 36 37 38 39 44 45 46 47. That is a Drum-Rack-friendly layout (two 4 × 2 blocks side by side, chromatic from 36). Probably used by a keyboard mode (drum/sequencer); purpose still unknown.
 
-| Control | What we know | Needed |
-|---|---|---|
-| K9–K16 (knob bank B) | Probe 1 suggested **ch 6 CC 48–53 (absolute)** plus CC 38 and CC 37 (ch 1, relative). Probe 2 saw nothing from bank B (bank probably not switched) | turn each K9 … K16 a few clicks right, one by one, after pressing KNOB BANK |
-| F5–F8 (fader bank B) | Probe 1 saw CC 65, 66, 67 (ch 1); probe 2 saw only F1–F4 again | move each F5 … F8, one by one, after pressing FADER BANK. Suspicion: F5 = CC 64 = sustain |
-| Pad bank B, pads 13–16 | 111–122 seen | presumably 123–126 |
-| Sustain pedal | no CC 64 in probe 2 (pedal not connected?) | only if a pedal is used |
-| Physical pad rows | | which pads are the top row |
+## What this means (input for Phase 1 and D4)
 
-Side note from probe 2: one key produced a repeating Cm7 chord at notes 108–118 every 0.5 s, i.e. OCT + several times, CHORD and NOTE REPEAT were on. Onboard modes stay active between sessions, so check the display if keys sound strange.
+Fine as is: keys, strips, K1–K8, F1–F4, ◀ ▶, pads on their own channel (2).
+
+"Really off" in factory Preset 1, so a MIDI Suite change is justified by D4:
+1. **F5–F8** send pedal CCs 64–67 (F5 = sustain).
+2. **K16 duplicates K8**; K9–K14 are absolute on another channel.
+3. **Pad layout** vs Drum Rack (decision in Phase 4), and pad bank B (D3).
+
+The rest can stay factory. The script adapts to it.
+
+## Still open (small)
+- Which physical row holds pads 1–8.
+- What pads B1–B4 ("mode 5", extra message) do.

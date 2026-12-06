@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- `tools/smk37_preset.py`: decodes MIDI Suite `.smk37` exports. Factory Preset 1 export in `docs/presets/`.
+- docs/FACTORY.md now based on the export: K9–K14 ch 6 absolute, K16 = CC 37 (same as K8), F5–F8 = CC 64–67 (F5 = sustain), pads ch 2 (GM layout), pad bank B.
+
 ## v0.2.1 (2026-12-06)
 - `DEBUG_MIDI = 2`: full probe (all notes, all CCs incl. mod/sustain, pitch bend, all channels).
 - docs/FACTORY.md: factory messages from probe 1 (knobs CC 30–37 relative, faders CC 68–71, ◀ ▶ CC 56/57; bank B oddities).
