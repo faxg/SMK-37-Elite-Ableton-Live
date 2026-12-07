@@ -4,12 +4,12 @@ The SMK only works as intended when all three parts match. **Change one → chec
 
 | # | Part | Where it lives | Current version | File in this repo |
 |---|---|---|---|---|
-| 1 | **MIDI Suite preset** (what the keyboard sends) | on the keyboard, written by M-VAVE MIDI Suite | **SMK-37 Elite Live v2** (7 Dec 2026, untested) | [`presets/SMK-37 Elite Live v2.smk37`](../presets/SMK-37%20Elite%20Live%20v2.smk37) · factory backup: [`docs/presets/factory-preset1.smk37`](presets/factory-preset1.smk37) |
-| 2 | **Pigments MIDI config** (what Pigments does with CCs it receives) | Pigments → MIDI tab → MIDI Config; applies to every Pigments instance | **SMK-37 Elite v2** (7 Dec 2026, untested) | [`pigments/SMK-37 Elite v2.pgtmidi`](../pigments/SMK-37%20Elite%20v2.pgtmidi) |
+| 1 | **MIDI Suite preset** (what the keyboard sends) | on the keyboard, written by M-VAVE MIDI Suite | **SMK-37 Elite Live v2** (7 Dec 2026, untested) | [`midi-suite/MIDI Suite - SMK-37 Elite Live v2.smk37`](../midi-suite/MIDI%20Suite%20-%20SMK-37%20Elite%20Live%20v2.smk37) · factory backup: [`docs/presets/MIDI Suite - factory Preset 1.smk37`](<presets/MIDI Suite - factory Preset 1.smk37>) |
+| 2 | **Pigments MIDI config** (what Pigments does with CCs it receives) | Pigments → MIDI tab → MIDI Config; applies to every Pigments instance | **SMK-37 Elite v2** (7 Dec 2026, untested) | [`pigments/Pigments - SMK-37 Elite v2.pgtmidi`](../pigments/Pigments%20-%20SMK-37%20Elite%20v2.pgtmidi) |
 | 3 | **Live** (which messages reach the track, which the script takes) | Settings → Link, Tempo & MIDI; the script in Remote Scripts; track inputs; rack templates | script **v0.2** in a Control Surface slot (takes none of the Live v2 messages, so everything passes through); Pigments rack template: not built yet | `SMK37_Instrument/` |
 
 ### Rules that tie them together
-- **Part 1 ↔ 3:** the script's MIDI numbers (top of `SMK37Instrument.py`) must equal the preset's. Regenerate the preset with `python tools/smk37_preset.py --build-live docs/presets/factory-preset1.smk37 "presets/SMK-37 Elite Live v2.smk37"`.
+- **Part 1 ↔ 3:** the script's MIDI numbers (top of `SMK37Instrument.py`) must equal the preset's. Regenerate the preset with `python tools/smk37_preset.py --build-live "docs/presets/MIDI Suite - factory Preset 1.smk37" "midi-suite/MIDI Suite - SMK-37 Elite Live v2.smk37"`.
 - **Part 1 ↔ 2:** Pigments' config listens to the preset's CCs. A CC that changes in the preset must change in the config.
 - **Part 2 ↔ 3:** a CC the script takes never reaches Pigments (Live's Remote input consumes it). The script must **never take CC 56 / 57** (preset browsing, D5). For the faders, the script takes CC 68–75 only when the track's Sound has macros; otherwise they fall through to Pigments' config (D6, D7).
 - **Live MIDI ports:** "SMK-37 Elite Midi" In: **Track on** (keys, pads, and every CC the script doesn't take reach the armed track) + **Remote on** (the script). Tracks' MIDI From: All Ins / All Channels (keys on ch 1, pads on ch 2 and 10).
@@ -34,8 +34,8 @@ Note: CC 72–75 are "sound controller" numbers that other plug-ins may also lis
 
 ## Test round 1 (now: parts 1 + 2, script not involved)
 
-1. MIDI Suite: import **SMK-37 Elite Live v2.smk37** and send it to the keyboard (factory export = backup). If MIDI Suite refuses the file, stop and report.
-2. Pigments (14 MELODY): MIDI tab → import **SMK-37 Elite v2.pgtmidi**, select it as MIDI Config, Fader Mode stays **Scale**.
+1. MIDI Suite: import **MIDI Suite - SMK-37 Elite Live v2.smk37** and send it to the keyboard (factory export = backup). If MIDI Suite refuses the file, stop and report.
+2. Pigments (14 MELODY): MIDI tab → import **Pigments - SMK-37 Elite v2.pgtmidi**, select it as MIDI Config, Fader Mode stays **Scale**.
 3. Check in Pigments:
    - F1–F4 move Macro 1–4; F5–F8 (after FADER BANK) move Amp Attack, Decay, Sustain, Release; no notes hang when moving faders.
    - ◀ ▶ step through presets.

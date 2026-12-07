@@ -4,7 +4,7 @@
 - **Q1:** simple. K1–K8 = page 1 of the selected device, even when that duplicates the faders (same as the SMC's Device mode). Can be revisited.
 - **Q2: nothing.** If the Sound has no macros, the faders pass straight through to the track.
 - **Q3/Q4: action pads** on pad bank B (proposal below), expected to change later. Works with the **factory** bank B notes (ch 10 notes 40–43 and their extra message, ch 2 notes 111–122), so M4 isn't needed: the script takes exactly those notes.
-- **M1, M2 and M3 accepted** → [`presets/SMK-37 Elite Live v2.smk37`](../presets/SMK-37%20Elite%20Live%20v2.smk37), built by `tools/smk37_preset.py --build-live`. F5–F8 → Pigments amp envelope A D S R ([`pigments/SMK-37 Elite v2.pgtmidi`](../pigments/SMK-37%20Elite%20v2.pgtmidi)). Versions of all three parts: [SETUP.md](SETUP.md).
+- **M1, M2 and M3 accepted** → [`midi-suite/MIDI Suite - SMK-37 Elite Live v2.smk37`](../midi-suite/MIDI%20Suite%20-%20SMK-37%20Elite%20Live%20v2.smk37), built by `tools/smk37_preset.py --build-live`. F5–F8 → Pigments amp envelope A D S R ([`pigments/Pigments - SMK-37 Elite v2.pgtmidi`](../pigments/Pigments%20-%20SMK-37%20Elite%20v2.pgtmidi)). Versions of all three parts: [SETUP.md](SETUP.md).
 - **M1 (decided 7 Dec, option A below):** the user would like F1–F4 = Macro 1–4 and the other fader bank = Macro 1–4 again or the amp envelope, and is worried about clashing with defaults. The clash is the factory bank itself: CC 64–67 are pedal messages (64 = sustain, which every synth obeys, Pigments included, whatever its MIDI setup says). See the open question at the end.
 - **M4 not needed** (see Q4).
 

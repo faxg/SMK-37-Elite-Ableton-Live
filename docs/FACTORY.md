@@ -2,7 +2,7 @@
 
 What the keyboard sends with its factory settings (Preset 1), as Live receives it on **"SMK-37 Elite Midi"**.
 
-**Source of truth:** the MIDI Suite export [`presets/factory-preset1.smk37`](presets/factory-preset1.smk37), decoded with `python tools/smk37_preset.py docs/presets/factory-preset1.smk37`. It agrees with everything the two probes in Live measured (6 Dec 2026, Live 12.4.25b3, `DEBUG_MIDI` 1 and 2).
+**Source of truth:** the MIDI Suite export [`presets/MIDI Suite - factory Preset 1.smk37`](<presets/MIDI Suite - factory Preset 1.smk37>), decoded with `python tools/smk37_preset.py "docs/presets/MIDI Suite - factory Preset 1.smk37"`. It agrees with everything the two probes in Live measured (6 Dec 2026, Live 12.4.25b3, `DEBUG_MIDI` 1 and 2).
 
 "Bank A" = what is active after power-on. (The export lists bank B first in every section.)
 

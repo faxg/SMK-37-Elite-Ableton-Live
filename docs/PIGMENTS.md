@@ -12,7 +12,7 @@ Pigments can be controlled in two independent ways. Both reach the same Macro 1â
 ## Current state (6 Dec 2026)
 
 - **13 CHORDS and 14 MELODY: no Configured parameters** (Live only sees "Device On"). So today the script (and the SMC's Device mode) can't reach anything in Pigments.
-- Pigments' active MIDI config is **"Generic"** ([`presets/pigments7-Generic.pgtmidi`](presets/pigments7-Generic.pgtmidi)), on channel 1:
+- Pigments' active MIDI config is **"Generic"** ([`presets/Pigments - Generic (factory).pgtmidi`](<presets/Pigments - Generic (factory).pgtmidi>)), on channel 1:
 
 | CC | 7 | 16 | 17 | 18 | 19 | 71 | 72 | 73 | 74 | 75 | 76 | 77 | 79 | 80â€“83 | 85 | 91 | 93 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@ Pigments can be controlled in two independent ways. Both reach the same Macro 1â
 
 ## Pigments MIDI setup "SMK-37 Elite v2" (7 Dec 2026)
 
-File: [`pigments/SMK-37 Elite v2.pgtmidi`](../pigments/SMK-37%20Elite%20v2.pgtmidi). Goes with MIDI Suite preset Live v2 (see [SETUP.md](SETUP.md)). Import it in Pigments' MIDI settings and select it. Built from the user's own "SMK-37 Elite Mapping" ([`presets/`](presets/)), which found the preset ids.
+File: [`pigments/Pigments - SMK-37 Elite v2.pgtmidi`](../pigments/Pigments%20-%20SMK-37%20Elite%20v2.pgtmidi). Goes with MIDI Suite preset Live v2 (see [SETUP.md](SETUP.md)). Import it in Pigments' MIDI settings and select it. Built from the user's own "SMK-37 Elite Mapping" ([`presets/`](presets/)), which found the preset ids.
 
 | SMK control | CC (ch 1) | Pigments | Status |
 |---|---|---|---|
