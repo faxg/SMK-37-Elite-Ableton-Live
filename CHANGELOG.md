@@ -1,8 +1,12 @@
 # Changelog
 
-## Unreleased
-- `tools/smk37_preset.py`: decodes MIDI Suite `.smk37` exports. Factory Preset 1 export in `docs/presets/`.
-- docs/FACTORY.md now based on the export: K9–K14 ch 6 absolute, K16 = CC 37 (same as K8), F5–F8 = CC 64–67 (F5 = sustain), pads ch 2 (GM layout), pad bank B.
+## Setup v3 (2026-12-07)
+Covers the MIDI Suite preset and the Pigments MIDI config; the script is unchanged (v0.2.1).
+- **MIDI Suite preset "Live v3"** (`midi-suite/`): bank 1 = main set; fader bank 2 → CC 72–75 (was the pedal CCs 64–67), knob bank 2 → CC 38–45 relative (was ch 6 absolute + a duplicate of K8), pad bank 1 in Drum Rack order (was GM). Tested.
+- **Pigments MIDI config "SMK-37 Elite v3"** (`pigments/`): ◀ ▶ = previous / next preset, fader bank 1 = Macro 1–4, fader bank 2 = Amp Attack, Decay, Sustain, Release; one CC per parameter. Tested.
+- `tools/smk_map.py`: one source for all MIDI numbers. `tools/smk37_preset.py` (decode + `--build-live`), `tools/pigments_config.py`, `tools/layout_card.py` generate from it; `tests/test_tools.py` checks the generated files.
+- Docs: CONTROL_MODEL.md (decided), SETUP.md (three parts, test log), FACTORY.md (factory baseline from the MIDI Suite export), PIGMENTS.md; CONCEPT.md, PLAN.md, README and the layout card updated; MIDI_SUITE.md (v0.1's channel-16 preset) removed.
+- Earlier drafts Live v1/v2 and Pigments v1/v2 were never released (v2 had the banks swapped and a duplicate Amp Sustain mapping).
 
 ## v0.2.1 (2026-12-06)
 - `DEBUG_MIDI = 2`: full probe (all notes, all CCs incl. mod/sustain, pitch bend, all channels).

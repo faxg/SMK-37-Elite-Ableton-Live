@@ -1,4 +1,4 @@
-# SMK37 Instrument  v0.2.1(Live 12.4)
+# SMK37 Instrument  v0.2.1  (Live 12.4)
 # Control-surface script for the M-VAVE SMK-37 Elite as a *track instrument*.
 #
 # The keyboard never navigates Live. Everything follows the SELECTED track
@@ -29,8 +29,12 @@
 #                           5 Quantize clip 6 Randomize macros 7 Store variation
 #                           8 Metronome     9-16 Recall Macro Variation 1-8
 #
-# The MIDI numbers below must match the MIDI Suite preset in docs/MIDI_SUITE.md.
-# First run: set DEBUG_MIDI = True, touch every control, quit Live, read Log.txt.
+# STATUS (7 Dec 2026): this v0.2 layout is SUPERSEDED by docs/CONTROL_MODEL.md
+# (knobs on the selected device, faders on the Sound with pass-through, < > left to
+# the plug-in, action pads on pad bank 2). The MIDI numbers below are placeholders
+# that match nothing in preset Live v3, so v0.2 takes no messages. Script v0.3 will
+# copy its numbers from tools/smk_map.py (see docs/SETUP.md).
+# Probe: set DEBUG_MIDI = 1 or 2, touch the controls, quit Live, read Log.txt.
 
 import re
 import Live

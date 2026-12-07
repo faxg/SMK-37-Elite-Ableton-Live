@@ -1,8 +1,9 @@
 """Read (and edit) an M-VAVE MIDI Suite export (.smk37) of the SMK-37 Elite.
 
 Usage:
-  python tools/smk37_preset.py FILE                 print the control map
-  python tools/smk37_preset.py --build-live IN OUT  write the "Live" preset: IN (factory export) -> Live preset (bank 1 = main: K1-8, Macros, drum pads)
+  python tools/smk37_preset.py FILE           print the control map of any export
+  python tools/smk37_preset.py --build-live   write midi-suite/MIDI Suite - SMK-37 Elite Live v3.smk37
+                                              from the factory export and tools/smk_map.py
 
 The file format is undocumented. The offsets below were worked out from the factory
 Preset 1 export (18 915 bytes) and checked against what Live received in the probes
@@ -13,6 +14,12 @@ File order vs. hardware banks: every section lists bank 1 first, then bank 2
 """
 import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import smk_map  # noqa: E402
+
+FACTORY_PATH = 'docs/presets/MIDI Suite - factory Preset 1.smk37'
+LIVE_PATH = 'midi-suite/MIDI Suite - %s.smk37' % smk_map.PRESET_NAME
 
 BUTTONS = (0x2A, 0x70)            # 70-byte records: type, ch, cc, min, max, len, sysex...
 KNOBS = (0xB6, 6, 16)             # mode, type, ch, cc, min, max
@@ -71,10 +78,6 @@ def read(path):
 # 7 Dec 2026: fader bank 1 = file faders 1-4). During the probes the keyboard
 # happened to be in bank 2.
 
-DRUM_PADS = [40, 41, 42, 43, 48, 49, 50, 51,    # pads 1-8  (the keyboard's own
-             36, 37, 38, 39, 44, 45, 46, 47]    # pads 9-16  second pad table)
-
-
 def set_knob(d, file_index, ch, cc, relative=True):
     off = KNOBS[0] + file_index * KNOBS[1]
     d[off:off + 6] = bytes([3, 2, ch - 1, cc, 1, 0x45] if relative else [0, 2, ch - 1, cc, 0, 0x7F])
@@ -91,30 +94,44 @@ def pad_record(d, file_index):
     return off, bytes(d[off:off + PADS[1]])
 
 
-def build_live(src, dst):
+def build_live(src=FACTORY_PATH, dst=LIVE_PATH):
     factory = open(src, 'rb').read()
     d = bytearray(factory)
-    # Knob bank 1 = K1-K8 = CC 30-37, knob bank 2 = K9-K16 = CC 38-45; all ch 1, relative (M2)
-    for i in range(16):
-        set_knob(d, i, 1, 30 + i)
-    # Fader bank 1 = F1-F4 = CC 68-71 (Macros), fader bank 2 = F5-F8 = CC 72-75 (M1)
-    for i in range(8):
-        set_fader(d, i, 1, 68 + i)
+    # Knobs: bank 1 = K1-K8, bank 2 = K9-K16, all relative like the factory K1-K8 (M2)
+    for i, cc in enumerate(smk_map.KNOB_CCS):
+        set_knob(d, i, smk_map.CTRL_CH, cc)
+    # Faders: bank 1 = F1-F4 (Macros), bank 2 = F5-F8 (M1, away from the pedal CCs 64-67)
+    for i, cc in enumerate(smk_map.FADER_CCS):
+        set_fader(d, i, smk_map.CTRL_CH, cc)
     # Pad bank 1 = drum pads: the factory GM pad records (file 17-32) with Drum Rack notes (M3).
     # Pad bank 2 = the factory bank-1 records (ch 10 40-43, ch 2 111-122), used as action pads.
     for i in range(16):
         _, drum = pad_record(factory, 16 + i)
         _, action = pad_record(factory, i)
         drum = bytearray(drum)
-        drum[1], drum[2] = 1, DRUM_PADS[i]          # ch 2
+        drum[1], drum[2] = smk_map.PAD_CH - 1, smk_map.DRUM_PADS[i]
         off1, _ = pad_record(d, i)
         off2, _ = pad_record(d, 16 + i)
         d[off1:off1 + PADS[1]] = drum
         d[off2:off2 + PADS[1]] = action
     os.makedirs(os.path.dirname(dst) or '.', exist_ok=True)
     open(dst, 'wb').write(bytes(d))
+    check_live(dst)
     changed = sum(1 for a, b in zip(factory, d) if a != b)
-    print('wrote %s (%d bytes, %d bytes changed)' % (dst, len(d), changed))
+    print('wrote %s (%d bytes, %d bytes changed, matches tools/smk_map.py)' % (dst, len(d), changed))
+
+
+def check_live(path):
+    """Raise if a preset file doesn't send what tools/smk_map.py says."""
+    p = read(path)
+    m = smk_map
+    knobs = [(k['ch'], k['cc'], k['mode']) for k in p['knobs']]
+    assert knobs == [(m.CTRL_CH, cc, 'relative') for cc in m.KNOB_CCS], knobs
+    assert [(f['ch'], f['cc']) for f in p['faders']] == [(m.CTRL_CH, cc) for cc in m.FADER_CCS]
+    assert [(b['ch'], b['cc']) for b in p['buttons']] == [(m.CTRL_CH, m.PREV_CC), (m.CTRL_CH, m.NEXT_CC)]
+    pads = [(q['ch'], q['note']) for q in p['pads']]
+    assert pads[:16] == [(m.PAD_CH, n) for n in m.DRUM_PADS], pads[:16]
+    assert pads[16:] == m.ACTION_PADS, pads[16:]
 
 
 def main(path):
@@ -138,7 +155,6 @@ def main(path):
 
 if __name__ == '__main__':
     if sys.argv[1] == '--build-live':
-        build_live(sys.argv[2], sys.argv[3])
-        main(sys.argv[3])
+        build_live(*sys.argv[2:4])
     else:
         main(sys.argv[1])
