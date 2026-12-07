@@ -4,7 +4,7 @@ What the keyboard sends with its factory settings (Preset 1), as Live receives i
 
 **Source of truth:** the MIDI Suite export [`presets/MIDI Suite - factory Preset 1.smk37`](<presets/MIDI Suite - factory Preset 1.smk37>), decoded with `python tools/smk37_preset.py "docs/presets/MIDI Suite - factory Preset 1.smk37"`. It agrees with everything the two probes in Live measured (6 Dec 2026, Live 12.4.25b3, `DEBUG_MIDI` 1 and 2).
 
-"Bank A" = what is active after power-on. (The export lists bank B first in every section.)
+**Bank names (corrected 7 Dec 2026):** "bank A" in this file = the set the keyboard happened to be in during the probes = the keyboard's own **bank 2**. The export lists **bank 1 first**, so the keyboard's bank 1 = "bank B" here (fader bank 1 = CC 64–67, knob bank 1 = ch 6 CC 48–53 …, pad bank 1 = ch 10 40–43 / ch 2 111–122). From preset Live v3 on, bank 1 is the main set; see [SETUP.md](SETUP.md).
 
 ## Map
 

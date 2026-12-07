@@ -15,10 +15,10 @@ Opinionated tweaking workflow for the SMK-37 Elite in Live 12.4 Suite. Worked th
 | D2 | Faders | **F1–F4 = Macros 1–4, F5–F8 = Macros 5–8** of the instrument (Pigments: its Macro 1–4; racks: rack macros). Open: what F5–F8 do on Pigments, which has only 4 macros. | 6 Dec |
 | D3 | Pad bank B | **Action pads** (script), on the factory notes; layout may change later. | 7 Dec |
 | D7 | Faders without macros | Nothing: they pass through to the track. | 7 Dec |
-| D8 | MIDI Suite preset "Live v2" | M1 (F5–F8 = CC 72–75 → Pigments amp envelope), M2 (K9–K16 = CC 38–45, relative), M3 (pads A in Drum Rack order). | 7 Dec |
+| D8 | MIDI Suite preset "Live v3" | M1 (F5–F8 = CC 72–75 → Pigments amp envelope), M2 (K9–K16 = CC 38–45, relative), M3 (pads A in Drum Rack order). | 7 Dec |
 | D9 | Three parts | MIDI Suite preset, Pigments MIDI config and Live (script, ports, rack templates) are versioned together in [SETUP.md](SETUP.md). | 7 Dec |
 | D5 | ◀ ▶ | CC 56 / 57 stay on the track: **previous / next preset inside the plug-in** (Pigments via its own MIDI setup). The script never takes them. | 6 Dec |
-| D6 | Pigments | Two paths to Macro 1–4: a **Pigments MIDI setup** (`pigments/Pigments - SMK-37 Elite v2.pgtmidi`, works without the script) and a **Pigments rack template** (rack Macros → Pigments, for the script/SMC/automation). | 6 Dec |
+| D6 | Pigments | Two paths to Macro 1–4: a **Pigments MIDI setup** (`pigments/Pigments - SMK-37 Elite v3.pgtmidi`, works without the script) and a **Pigments rack template** (rack Macros → Pigments, for the script/SMC/automation). | 6 Dec |
 | D4 | Factory MIDI | **Keep the factory setup; the script adapts.** MIDI Suite only where something is really off (e.g. pad order). | 6 Dec |
 
 ## Phases

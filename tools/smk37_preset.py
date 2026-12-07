@@ -2,16 +2,16 @@
 
 Usage:
   python tools/smk37_preset.py FILE                 print the control map
-  python tools/smk37_preset.py --build-live IN OUT  write the "Live" preset: IN (factory export) + changes M1, M2, M3
+  python tools/smk37_preset.py --build-live IN OUT  write the "Live" preset: IN (factory export) -> Live preset (bank 1 = main: K1-8, Macros, drum pads)
 
 The file format is undocumented. The offsets below were worked out from the factory
 Preset 1 export (18 915 bytes) and checked against what Live received in the probes
 (docs/FACTORY.md). Fields we don't understand yet are printed raw.
 
-File order vs. hardware banks: in every section the file lists the bank that is NOT
-active after power-on first. "Bank A" below = the set that is active after power-on
-(knobs CC 30-37, faders CC 68-71, GM pads), as measured in Live.
+File order vs. hardware banks: every section lists bank 1 first, then bank 2
+(the keyboard's own bank names; confirmed by the user on 7 Dec 2026).
 """
+import os
 import sys
 
 BUTTONS = (0x2A, 0x70)            # 70-byte records: type, ch, cc, min, max, len, sysex...
@@ -28,8 +28,8 @@ def hexs(data):
 
 
 def bank_label(index, per_bank):
-    """File index -> 'A'/'B' + number (file lists bank B first)."""
-    bank = 'B' if index < per_bank else 'A'
+    """File index -> bank '1'/'2' + number (the file lists bank 1 first)."""
+    bank = '1' if index < per_bank else '2'
     return bank, index % per_bank + 1
 
 
@@ -65,20 +65,19 @@ def read(path):
 # ---- editing -----------------------------------------------------------------
 # Only fields whose meaning is confirmed are written. Everything else (colours,
 # LED messages, unknown bytes) is copied unchanged from the input file.
+#
+# Bank 1 / bank 2 = the keyboard's own names (KNOB BANK / FADER BANK / pad bank).
+# Bank 1 is the FIRST half of every section in the file (confirmed by the user on
+# 7 Dec 2026: fader bank 1 = file faders 1-4). During the probes the keyboard
+# happened to be in bank 2.
 
-M3_PADS_A = [40, 41, 42, 43, 48, 49, 50, 51,    # pads A1-A8  (the keyboard's own
-             36, 37, 38, 39, 44, 45, 46, 47]    # pads A9-A16  second pad table)
+DRUM_PADS = [40, 41, 42, 43, 48, 49, 50, 51,    # pads 1-8  (the keyboard's own
+             36, 37, 38, 39, 44, 45, 46, 47]    # pads 9-16  second pad table)
 
 
 def set_knob(d, file_index, ch, cc, relative=True):
     off = KNOBS[0] + file_index * KNOBS[1]
     d[off:off + 6] = bytes([3, 2, ch - 1, cc, 1, 0x45] if relative else [0, 2, ch - 1, cc, 0, 0x7F])
-
-
-def set_pad_note(d, file_index, ch, note):
-    off = PADS[0] + file_index * PADS[1]
-    d[off + 1] = ch - 1
-    d[off + 2] = note
 
 
 def set_fader(d, file_index, ch, cc):
@@ -87,19 +86,34 @@ def set_fader(d, file_index, ch, cc):
     d[off + 1] = cc
 
 
+def pad_record(d, file_index):
+    off = PADS[0] + file_index * PADS[1]
+    return off, bytes(d[off:off + PADS[1]])
+
+
 def build_live(src, dst):
-    d = bytearray(open(src, 'rb').read())
-    # M2: K9-K16 (file knobs 1-8) -> CC 38-45, ch 1, relative like K1-K8
+    factory = open(src, 'rb').read()
+    d = bytearray(factory)
+    # Knob bank 1 = K1-K8 = CC 30-37, knob bank 2 = K9-K16 = CC 38-45; all ch 1, relative (M2)
+    for i in range(16):
+        set_knob(d, i, 1, 30 + i)
+    # Fader bank 1 = F1-F4 = CC 68-71 (Macros), fader bank 2 = F5-F8 = CC 72-75 (M1)
     for i in range(8):
-        set_knob(d, i, 1, 38 + i)
-    # M3: pads A1-A16 (file pads 17-32) -> Drum Rack order, ch 2
-    for i, note in enumerate(M3_PADS_A):
-        set_pad_note(d, 16 + i, 2, note)
-    # M1: the fader bank with CC 64-67 (file faders 1-4, pedal CCs) -> CC 72-75, ch 1
-    for i in range(4):
-        set_fader(d, i, 1, 72 + i)
+        set_fader(d, i, 1, 68 + i)
+    # Pad bank 1 = drum pads: the factory GM pad records (file 17-32) with Drum Rack notes (M3).
+    # Pad bank 2 = the factory bank-1 records (ch 10 40-43, ch 2 111-122), used as action pads.
+    for i in range(16):
+        _, drum = pad_record(factory, 16 + i)
+        _, action = pad_record(factory, i)
+        drum = bytearray(drum)
+        drum[1], drum[2] = 1, DRUM_PADS[i]          # ch 2
+        off1, _ = pad_record(d, i)
+        off2, _ = pad_record(d, 16 + i)
+        d[off1:off1 + PADS[1]] = drum
+        d[off2:off2 + PADS[1]] = action
+    os.makedirs(os.path.dirname(dst) or '.', exist_ok=True)
     open(dst, 'wb').write(bytes(d))
-    changed = sum(1 for a, b in zip(open(src, 'rb').read(), d) if a != b)
+    changed = sum(1 for a, b in zip(factory, d) if a != b)
     print('wrote %s (%d bytes, %d bytes changed)' % (dst, len(d), changed))
 
 
@@ -110,14 +124,14 @@ def main(path):
     for b in p['buttons']:
         print('| %s | %d | CC %d | %d-%d | %s |' % (b['name'], b['ch'], b['cc'], b['min'], b['max'], b['extra']))
     for k in sorted(p['knobs'], key=lambda k: (k['bank'], k['n'])):
-        label = 'K%d' % (k['n'] if k['bank'] == 'A' else k['n'] + 8)
+        label = 'K%d' % (k['n'] if k['bank'] == '1' else k['n'] + 8)
         print('| %s (bank %s) | %d | CC %d | %s %d-%d | |' % (label, k['bank'], k['ch'], k['cc'],
                                                             k['mode'], k['min'], k['max']))
     for f in sorted(p['faders'], key=lambda f: (f['bank'], f['n'])):
-        label = 'F%d' % (f['n'] if f['bank'] == 'A' else f['n'] + 4)
+        label = 'F%d' % (f['n'] if f['bank'] == '1' else f['n'] + 4)
         print('| %s (bank %s) | %d | CC %d | %d-%d | |' % (label, f['bank'], f['ch'], f['cc'], f['min'], f['max']))
     for pad in sorted(p['pads'], key=lambda q: (q['bank'], q['n'])):
-        print('| Pad %s%d | %d | note %d | mode %d | %s |' % (pad['bank'], pad['n'], pad['ch'], pad['note'],
+        print('| Pad %d (bank %s) | %d | note %d | mode %d | %s |' % (pad['n'], pad['bank'], pad['ch'], pad['note'],
                                                             pad['mode'], pad['extra']))
     print('\nSecond pad note table (purpose unknown): %s' % ', '.join(str(n) for n in p['alt_pads']))
 
